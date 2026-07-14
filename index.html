@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OS LearnHub - Interactive System Calls Portal</title>
+    <!-- Tailwind compiled style -->
+    <link rel="stylesheet" href="/style.css" />
+    <!-- Lucide Icons Client Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-indigo-500 selection:text-white antialiased">
+
+    <!-- STICKY GLASSMORPHIC HEADER -->
+    <header id="app-header" class="sticky top-0 z-50 w-full border-b border-slate-800/60 bg-slate-950/70 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        <!-- Logo / Branding -->
+        <div id="brand-logo" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center glow-blue">
+            <i data-lucide="cpu" class="w-5.5 h-5.5 text-white animate-pulse"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-1.5 font-sans">
+              OS LearnHub <span class="text-[10px] bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-2 py-0.5 rounded-full font-mono">LABS</span>
+            </h1>
+            <p class="text-[10px] text-slate-400 font-mono">System Call Interactive Lab</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Toolbar -->
+        <nav id="desktop-nav" class="hidden xl:flex items-center gap-1 bg-slate-900/60 border border-slate-800/60 p-1 rounded-xl">
+          <button id="nav-btn-dashboard" data-tab="dashboard" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-indigo-400 bg-indigo-500/10 border border-indigo-500/20">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button id="nav-btn-concepts" data-tab="concepts" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span>Concept Lab</span>
+          </button>
+          <button id="nav-btn-simulators" data-tab="simulators" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+            <span>SimLab</span>
+          </button>
+          <button id="nav-btn-terminal" data-tab="terminal" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            <span>Live Terminal</span>
+          </button>
+          <button id="nav-btn-directory" data-tab="directory" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Syscall Directory</span>
+          </button>
+          <button id="nav-btn-pipeline" data-tab="pipeline" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="git-commit" class="w-3.5 h-3.5"></i>
+            <span>Pipeline Builder</span>
+          </button>
+          <button id="nav-btn-quiz" data-tab="quiz" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+            <span>Quiz Lab</span>
+          </button>
+          <button id="nav-btn-resources" data-tab="resources" class="nav-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200">
+            <i data-lucide="book-marked" class="w-3.5 h-3.5"></i>
+            <span>Resource Hub</span>
+          </button>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div id="header-controls" class="flex items-center gap-3">
+          <div id="connection-status" class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-[10px] font-mono text-slate-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>OS KERNEL: LIVE</span>
+          </div>
+          <!-- Mobile Menu Trigger -->
+          <button id="mobile-menu-trigger" class="xl:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="hidden xl:hidden border-b border-slate-800 bg-slate-950 px-4 py-4 space-y-2">
+        <button data-tab="dashboard" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-indigo-400 bg-indigo-500/10">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </button>
+        <button data-tab="concepts" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Concept Lab</span>
+        </button>
+        <button data-tab="simulators" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>SimLab Simulators</span>
+        </button>
+        <button data-tab="terminal" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="terminal" class="w-4 h-4"></i>
+          <span>Live Terminal</span>
+        </button>
+        <button data-tab="directory" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Syscall Directory</span>
+        </button>
+        <button data-tab="pipeline" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="git-commit" class="w-4 h-4"></i>
+          <span>Pipeline Builder</span>
+        </button>
+        <button data-tab="quiz" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="help-circle" class="w-4 h-4"></i>
+          <span>Quiz Lab</span>
+        </button>
+        <button data-tab="resources" class="mobile-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400">
+          <i data-lucide="book-marked" class="w-4 h-4"></i>
+          <span>Resource Hub</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- LARGE HERO SECTION -->
+    <section id="hero-section" class="relative overflow-hidden py-16 border-b border-slate-900 bg-gradient-to-b from-slate-950 to-slate-900">
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <!-- Floating Pill -->
+        <div id="hero-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono mb-6">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-spin"></i>
+          <span>Interactive OS Intercepts Sandbox v1.4</span>
+        </div>
+
+        <h2 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+          Master the Secrets of the <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Operating System Kernel</span>
+        </h2>
+        
+        <p id="hero-subtitle" class="mt-4 text-base text-slate-400 max-w-2xl mx-auto font-sans">
+          A fully interactive, zero-setup operating system learning platform. Execute processes, intercept system call traps, inspect file descriptor chains, and write assembly level pipeline triggers directly in your browser.
+        </p>
+
+        <!-- Quick Stats Banner -->
+        <div id="quick-stats-container" class="mt-8 flex flex-wrap justify-center gap-4 text-xs font-mono max-w-4xl mx-auto">
+          <div class="px-4 py-2 bg-slate-900/60 border border-slate-800/80 rounded-xl flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
+            <span class="text-slate-300">User vs Kernel Mode Isolation</span>
+          </div>
+          <div class="px-4 py-2 bg-slate-900/60 border border-slate-800/80 rounded-xl flex items-center gap-2">
+            <i data-lucide="network" class="w-4 h-4 text-indigo-400"></i>
+            <span class="text-slate-300">IPC Shared Memory Sandbox</span>
+          </div>
+          <div class="px-4 py-2 bg-slate-900/60 border border-slate-800/80 rounded-xl flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
+            <span class="text-slate-300">FD Index Reference Tables</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN LEARNING WORKSPACE -->
+    <main id="app-workspace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      
+      <!-- ==========================================
+           TAB 1: STUDENT DASHBOARD
+           ========================================== -->
+      <section id="tab-content-dashboard" class="tab-content space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Circular Progress Card -->
+          <div id="grade-card" class="glass-card rounded-2xl border border-slate-800 p-6 flex flex-col justify-between text-center">
+            <div>
+              <div class="flex items-center justify-center gap-2 mb-4 border-b pb-3 border-slate-800">
+                <i data-lucide="trophy" class="w-5 h-5 text-amber-500 animate-bounce"></i>
+                <h3 class="font-bold text-base text-white">Your Learning Grade</h3>
+              </div>
+
+              <!-- Canvas / Progress circle -->
+              <div class="relative w-36 h-36 mx-auto my-6 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90">
+                  <circle cx="72" cy="72" r="64" stroke="rgba(30, 41, 59, 0.5)" stroke-width="8" fill="none" class="stroke-slate-800" />
+                  <circle id="progress-circle" cx="72" cy="72" r="64" stroke="url(#progress-gradient)" stroke-width="8" fill="none" stroke-dasharray="402" stroke-dashoffset="402" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                  <defs>
+                    <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#22d3ee" />
+                      <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="progress-percent" class="text-3xl font-extrabold tracking-tight text-white">16%</span>
+                  <span class="text-[9px] uppercase tracking-wider font-mono text-slate-400">Total Complete</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex justify-between items-center text-xs text-slate-400 font-mono mb-1.5">
+                <span>Completed Tasks</span>
+                <span id="dashboard-steps-ratio">1 of 6 steps</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                <div id="dashboard-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full transition-all duration-700 ease-out" style="width: 16%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions & Status -->
+          <div id="quick-actions-card" class="glass-card rounded-2xl border border-slate-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-4 border-b pb-3 border-slate-800">
+                <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i>
+                <h3 class="font-bold text-base text-white">Active Achievements</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                Unlock achievements by completing simulations, reviewing kernel parameters, scoring high on quizzes, and compiling workflow pipelines.
+              </p>
+
+              <!-- Stats stack -->
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="p-3 bg-slate-950/60 border border-slate-800 rounded-xl text-center">
+                  <div class="text-[10px] text-slate-500 font-mono uppercase">Last Lab Visit</div>
+                  <div id="dashboard-last-visit" class="text-xs font-semibold text-white mt-0.5">Today</div>
+                </div>
+                <div class="p-3 bg-slate-950/60 border border-slate-800 rounded-xl text-center">
+                  <div class="text-[10px] text-slate-500 font-mono uppercase">Quiz High Score</div>
+                  <div id="dashboard-quiz-score" class="text-xs font-semibold text-emerald-400 mt-0.5">0%</div>
+                </div>
+              </div>
+            </div>
+
+            <button id="reset-progress-btn" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 hover:border-rose-500/30 text-rose-400 text-xs font-mono rounded-xl transition-all">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              Reset Achievements & Progress
+            </button>
+          </div>
+
+          <!-- Quick Lab Info Card -->
+          <div id="system-info-card" class="glass-card rounded-2xl border border-slate-800 p-6 flex flex-col justify-between font-mono text-xs">
+            <div>
+              <div class="flex items-center gap-2 mb-4 border-b pb-3 border-slate-800">
+                <i data-lucide="terminal" class="w-5 h-5 text-cyan-400"></i>
+                <h3 class="font-bold text-sm text-white">Platform System Specs</h3>
+              </div>
+              
+              <ul class="space-y-3 text-[11px] text-slate-400">
+                <li class="flex justify-between border-b border-slate-900 pb-1.5">
+                  <span>SANDBOX CPU</span>
+                  <span class="text-white">x86_64 Virtualized</span>
+                </li>
+                <li class="flex justify-between border-b border-slate-900 pb-1.5">
+                  <span>KERNEL VERSION</span>
+                  <span class="text-white">Linux 6.8.0-AIS</span>
+                </li>
+                <li class="flex justify-between border-b border-slate-900 pb-1.5">
+                  <span>SHELL LAYER</span>
+                  <span class="text-indigo-400 font-semibold">Interactive Shell</span>
+                </li>
+                <li class="flex justify-between border-b border-slate-900 pb-1.5">
+                  <span>COMPILER ARTIFACT</span>
+                  <span class="text-cyan-400">HTML5/Tailwind v4</span>
+                </li>
+                <li class="flex justify-between pb-1">
+                  <span>DATA PERSISTENCE</span>
+                  <span class="text-emerald-400">localStorage Sync</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-4 p-2 bg-indigo-500/5 border border-indigo-500/10 rounded-lg text-indigo-300 text-[10px] leading-relaxed flex items-start gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+              <span>All instructions execution and simulations inside this workspace remain strictly sandbox-isolated.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges Grid -->
+        <div>
+          <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">Milestone Achievements</h3>
+          <div id="badges-grid" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Beginner Medal -->
+            <div id="badge-beginner" class="p-4 rounded-2xl border bg-amber-950/20 text-amber-400 border-amber-500/30 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20 shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">🏆 Beginner Medal</h4>
+                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">Assigned automatically upon launching the OS LearnHub portal.</p>
+                <span class="inline-block mt-2 text-[8px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/25 uppercase font-mono tracking-wider font-bold">UNLOCKED</span>
+              </div>
+            </div>
+
+            <!-- Explorer Badge -->
+            <div id="badge-explorer" class="p-4 rounded-2xl border bg-slate-950/40 text-slate-500 border-slate-900 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-900/60 flex items-center justify-center border border-slate-800 shrink-0">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-300">🥈 Explorer Badge</h4>
+                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">Granted for completing 3 or more total learning checkpoints.</p>
+                <span id="badge-status-explorer" class="inline-block mt-2 text-[8px] bg-slate-900 text-slate-500 px-2 py-0.5 rounded border border-slate-800 uppercase font-mono tracking-wider font-bold">LOCKED</span>
+              </div>
+            </div>
+
+            <!-- Expert Medal -->
+            <div id="badge-expert" class="p-4 rounded-2xl border bg-slate-950/40 text-slate-500 border-slate-900 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-900/60 flex items-center justify-center border border-slate-800 shrink-0">
+                <i data-lucide="activity" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-300">🏅 Pipeline Architect</h4>
+                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">Assigned on successfully matching the complete Workflow Pipeline.</p>
+                <span id="badge-status-expert" class="inline-block mt-2 text-[8px] bg-slate-900 text-slate-500 px-2 py-0.5 rounded border border-slate-800 uppercase font-mono tracking-wider font-bold">LOCKED</span>
+              </div>
+            </div>
+
+            <!-- OS Master Trophy -->
+            <div id="badge-master" class="p-4 rounded-2xl border bg-slate-950/40 text-slate-500 border-slate-900 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-900/60 flex items-center justify-center border border-slate-800 shrink-0">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-300">🥇 OS Master Trophy</h4>
+                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">Unlocked by securing an outstanding score of >= 80% on the Quiz.</p>
+                <span id="badge-status-master" class="inline-block mt-2 text-[8px] bg-slate-900 text-slate-500 px-2 py-0.5 rounded border border-slate-800 uppercase font-mono tracking-wider font-bold">LOCKED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 2: CONCEPT LAB
+           ========================================== -->
+      <section id="tab-content-concepts" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="book-open" class="text-cyan-400"></i>
+            Theoretical Lab: System Architecture
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Understand the security bounds, ring layouts, and mechanisms that isolate user applications from raw hardware execution.</p>
+        </div>
+
+        <!-- Concept Navigation Buttons -->
+        <div id="concept-tabs" class="flex flex-wrap gap-2">
+          <button data-concept="rings" class="concept-tab-btn px-4 py-2 bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-medium rounded-xl transition-all">
+            1. Protection Rings (Ring 0 vs 3)
+          </button>
+          <button data-concept="traps" class="concept-tab-btn px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-medium rounded-xl transition-all">
+            2. Traps & Interrupt Handles
+          </button>
+          <button data-concept="microkernel" class="concept-tab-btn px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-medium rounded-xl transition-all">
+            3. Monolithic vs Microkernel
+          </button>
+        </div>
+
+        <!-- Concept Detail Display -->
+        <div id="concept-detail-box" class="glass-card rounded-2xl border border-slate-800 p-6 min-h-[300px]">
+          <!-- Interactive Ring Content -->
+          <div id="concept-content-rings" class="concept-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <span class="px-2.5 py-1 text-[10px] font-mono rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase tracking-wide">Privilege Ring Isolation</span>
+                <h4 class="text-lg font-bold text-white">Why Protection Rings Matter</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  CPU instruction architectures implement hardware privilege rings to prevent user applications from executing dangerous operations directly (e.g., writing straight to raw drive sectors, stopping system clocks, or modifying memory spaces of other processes).
+                </p>
+                <div class="p-3.5 bg-slate-950/60 border border-slate-800 rounded-xl space-y-2">
+                  <div class="flex items-center gap-2 text-white font-mono text-xs">
+                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                    <span>Ring 3 (User Mode): Restricted</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 pl-3.5">
+                    Standard applications (browsers, editors, user terminals) execute here. Any direct access to disk, devices, or virtual memory causes an CPU interrupt instruction fault.
+                  </p>
+                  <div class="flex items-center gap-2 text-white font-mono text-xs pt-2">
+                    <span class="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></span>
+                    <span>Ring 0 (Kernel Mode): Full Access</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 pl-3.5">
+                    The core OS Kernel executes instructions here. Full capability to direct DMA, CPU scheduling vectors, and device driver protocols.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Visual Architecture Graphic Stack -->
+              <div class="p-6 bg-slate-950/40 border border-slate-800 rounded-2xl space-y-4 text-center font-mono text-[11px]">
+                <div class="text-[10px] uppercase font-bold text-slate-500 tracking-wider text-left border-b border-slate-900 pb-1.5 flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-indigo-400"></i>
+                  Layer Stack Model
+                </div>
+
+                <!-- User Layer -->
+                <div class="p-2.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 font-bold max-w-sm mx-auto w-full flex items-center justify-center gap-2">
+                  <i data-lucide="user" class="w-3.5 h-3.5 text-indigo-400"></i>
+                  <span>1. USER SESSION (Ring 3 Applications)</span>
+                </div>
+                <div class="text-[10px] text-slate-500">↓ API triggers traps to gate</div>
+
+                <!-- Kernel Layer -->
+                <div class="p-2.5 rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-300 font-bold max-w-sm mx-auto w-full flex items-center justify-center gap-2 animate-pulse-glow">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-400"></i>
+                  <span>2. SYSTEM CALL ENGINE</span>
+                </div>
+                <div class="text-[10px] text-slate-500">↓ executes privileges in</div>
+
+                <!-- OS Kernel Mode -->
+                <div class="p-2.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 font-bold max-w-sm mx-auto w-full flex items-center justify-center gap-2">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400"></i>
+                  <span>3. OS KERNEL CORE (Ring 0 Super-user)</span>
+                </div>
+                <div class="text-[10px] text-slate-500">↓ controls raw</div>
+
+                <!-- Hardware -->
+                <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 font-bold max-w-sm mx-auto w-full flex items-center justify-center gap-2">
+                  <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-slate-500"></i>
+                  <span>4. HARDWARE DISKS & DEVICES</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Traps Content -->
+          <div id="concept-content-traps" class="concept-panel space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <span class="px-2.5 py-1 text-[10px] font-mono rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wide">CPU Context Switching</span>
+                <h4 class="text-lg font-bold text-white">Traps, Software Interrupts, and Gating</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  How does an application in Ring 3 safely request Ring 0 resources? It triggers a **Trap** (a deliberate software interrupt).
+                </p>
+                
+                <ul class="space-y-2 text-xs text-slate-400">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-cyan-500/10 text-cyan-400 font-mono flex items-center justify-center text-[10px] shrink-0 mt-0.5">1</span>
+                    <span>App puts arguments (like filename, buffer bytes) inside CPU Registers.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-cyan-500/10 text-cyan-400 font-mono flex items-center justify-center text-[10px] shrink-0 mt-0.5">2</span>
+                    <span>App executes a special instruction (e.g., `syscall` on x86_64, or `int 0x80` on Legacy x86).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-cyan-500/10 text-cyan-400 font-mono flex items-center justify-center text-[10px] shrink-0 mt-0.5">3</span>
+                    <span>The CPU halts execution, switches mode flags to Ring 0, and jumps to the **Interrupt Vector Table (IVT)** mapping pointer inside kernel space.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-cyan-500/10 text-cyan-400 font-mono flex items-center justify-center text-[10px] shrink-0 mt-0.5">4</span>
+                    <span>Kernel completes request, places success or error codes inside return registers, and triggers the `sysret` instruction to resume user thread.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Interactive Simulator Diagram -->
+              <div class="p-6 bg-slate-950/40 border border-slate-800 rounded-2xl font-mono text-[11px] space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-900 pb-2">
+                  <span class="text-[10px] uppercase font-bold text-indigo-400">Trap Pipeline Simulation</span>
+                  <button id="trigger-trap-demo" class="px-2 py-1 rounded bg-indigo-500 hover:bg-indigo-600 text-[10px] text-white font-semibold flex items-center gap-1 transition-all">
+                    <i data-lucide="play" class="w-3 h-3"></i>
+                    Trigger Trap Event
+                  </button>
+                </div>
+
+                <div class="space-y-3 relative p-2">
+                  <div id="trap-step-1" class="p-2 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                    <span class="text-slate-500">[User Mode]</span> <span class="text-cyan-400 font-bold">App Code:</span> <span class="text-indigo-300">open("file.txt", O_RDONLY)</span>
+                  </div>
+                  <div class="text-center text-slate-600 font-bold flex justify-center text-xs">
+                    <span id="trap-arrow-1" class="transition-all duration-300">↓</span>
+                  </div>
+                  <div id="trap-step-2" class="p-2 rounded bg-slate-900 border border-slate-800 text-slate-500">
+                    <span class="text-slate-500">[Transition]</span> <span class="text-amber-400 font-bold">Trapped to CPU Gate:</span> <span class="text-slate-400">int 0x80 triggered!</span>
+                  </div>
+                  <div class="text-center text-slate-600 font-bold flex justify-center text-xs">
+                    <span id="trap-arrow-2" class="transition-all duration-300">↓</span>
+                  </div>
+                  <div id="trap-step-3" class="p-2 rounded bg-slate-900 border border-slate-800 text-slate-500">
+                    <span class="text-slate-500">[Kernel Mode]</span> <span class="text-purple-400 font-bold">Interrupt Handler:</span> <span class="text-slate-400">sys_open checks path parameters</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Monolithic Content -->
+          <div id="concept-content-microkernel" class="concept-panel space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <span class="px-2.5 py-1 text-[10px] font-mono rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wide">Kernel Architectures</span>
+                <h4 class="text-lg font-bold text-white">Monolithic vs. Microkernel Designs</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Different operating systems structure kernel-level drivers in distinct ways. The two classic architectures are:
+                </p>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="p-3 bg-slate-950/60 border border-slate-800 rounded-xl space-y-1">
+                    <h5 class="text-xs font-bold text-cyan-400">Monolithic Kernel</h5>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                      All basic services (Memory Manager, Disk Drivers, Networking, Schedulers) live *inside* Ring 0 kernel space. Faster execution speed, but single driver fault can crash entire system (e.g. Linux, Windows).
+                    </p>
+                  </div>
+                  <div class="p-3 bg-slate-950/60 border border-slate-800 rounded-xl space-y-1">
+                    <h5 class="text-xs font-bold text-purple-400">Microkernel</h5>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                      Only essential scheduling and security controls run in Ring 0. Drivers and protocols run as user threads in Ring 3. High fault tolerance, but communication overhead creates minor speed limits (e.g. MINIX, Mach).
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Comparison Interactive Diagram -->
+              <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-2xl text-[10px] font-mono space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-900 pb-2">
+                  <span class="font-bold text-slate-400 uppercase">Monolithic Layout</span>
+                  <span class="text-emerald-400">Ring 0: Large & Uniform</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="p-2 bg-indigo-500/10 border border-indigo-500/20 rounded text-center text-indigo-300">VFS Virtual Files</div>
+                  <div class="p-2 bg-indigo-500/10 border border-indigo-500/20 rounded text-center text-indigo-300">IPC Channels</div>
+                  <div class="p-2 bg-indigo-500/10 border border-indigo-500/20 rounded text-center text-indigo-300">Memory Mgr</div>
+                </div>
+                <div class="p-3 bg-slate-900 border border-slate-800 text-center text-slate-400 rounded">
+                  All shared in same memory space (Fast, but high risk)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="concept-checkpoint-btn" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 text-xs font-mono font-bold rounded-xl flex items-center gap-2 transition-all shadow-md">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            Mark Checkpoint Complete
+          </button>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 3: SIMLAB SIMULATORS
+           ========================================== -->
+      <section id="tab-content-simulators" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="activity" class="text-indigo-400"></i>
+            SimLab: Interactive OS Process & File Sandbox
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Simulate real-time operating system environments. Spawn process nodes, trigger `fork()` structures, and manipulate Virtual File Descriptors.</p>
+        </div>
+
+        <!-- Simulator selection tabs -->
+        <div class="flex gap-2 border-b border-slate-800 pb-px">
+          <button id="sim-tab-btn-process" class="sim-selector-btn px-4 py-2 text-xs font-mono border-b-2 border-indigo-500 text-white font-bold transition-all">
+            Process Control Simulator (fork/exec/wait/exit)
+          </button>
+          <button id="sim-tab-btn-file" class="sim-selector-btn px-4 py-2 text-xs font-mono border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+            File Descriptor Simulator (open/read/write/close)
+          </button>
+        </div>
+
+        <!-- Simulator Core Container -->
+        <div id="simulators-display">
+          
+          <!-- ==========================================
+               SUB-TAB A: PROCESS CONTROL SIMULATOR
+               ========================================== -->
+          <div id="sim-panel-process" class="sim-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              
+              <!-- Simulation Control Panel -->
+              <div class="lg:col-span-1 glass-card rounded-2xl border border-slate-800 p-5 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <div class="border-b border-slate-800 pb-2">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Process Operations</h4>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Control the current process tree nodes</p>
+                  </div>
+
+                  <!-- Select target processes -->
+                  <div class="space-y-1.5 font-mono text-xs">
+                    <label class="text-slate-400 uppercase text-[10px] font-bold">Active Process Focus</label>
+                    <select id="sim-process-select" class="w-full bg-slate-950 border border-slate-800 text-white px-3 py-2 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                      <option value="1">systemd (init) [PID: 1]</option>
+                      <option value="200" selected>bash shell [PID: 200]</option>
+                    </select>
+                  </div>
+
+                  <!-- Simulator Actions -->
+                  <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                    <button id="proc-btn-fork" class="flex flex-col items-center justify-center p-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 transition-all">
+                      <i data-lucide="split" class="w-5 h-5 mb-1.5 text-indigo-400"></i>
+                      <span class="font-bold">fork()</span>
+                      <span class="text-[8px] text-slate-500 uppercase">Clone Node</span>
+                    </button>
+                    
+                    <button id="proc-btn-exec" class="flex flex-col items-center justify-center p-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 transition-all">
+                      <i data-lucide="play" class="w-5 h-5 mb-1.5 text-cyan-400"></i>
+                      <span class="font-bold">execve()</span>
+                      <span class="text-[8px] text-slate-500 uppercase">Load Binary</span>
+                    </button>
+
+                    <button id="proc-btn-wait" class="flex flex-col items-center justify-center p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 transition-all">
+                      <i data-lucide="clock" class="w-5 h-5 mb-1.5 text-amber-400"></i>
+                      <span class="font-bold">wait()</span>
+                      <span class="text-[8px] text-slate-500 uppercase">Wait Child</span>
+                    </button>
+
+                    <button id="proc-btn-exit" class="flex flex-col items-center justify-center p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition-all">
+                      <i data-lucide="log-out" class="w-5 h-5 mb-1.5 text-rose-400"></i>
+                      <span class="font-bold">exit()</span>
+                      <span class="text-[8px] text-slate-500 uppercase">Terminate</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-3 bg-indigo-500/5 border border-indigo-500/10 rounded-xl leading-relaxed text-[10px] text-indigo-300 space-y-1">
+                  <div class="font-bold flex items-center gap-1">
+                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                    Zombie & Orphan Logic
+                  </div>
+                  <p class="text-slate-400">When a process exits before its parent calls `wait()`, it remains a **Zombie**. If a parent exits first, children are adopted by **init (PID 1)**.</p>
+                </div>
+              </div>
+
+              <!-- Interactive Process Tree Visualizer -->
+              <div class="lg:col-span-2 flex flex-col justify-between p-5 bg-slate-950/60 border border-slate-800 rounded-2xl min-h-[360px]">
+                <div>
+                  <div class="flex justify-between items-center border-b border-slate-900 pb-2 mb-4">
+                    <h4 class="text-xs font-bold tracking-wider font-mono uppercase text-slate-400">Interactive Process Hierarchy Graph</h4>
+                    <span class="text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">Node Select Active</span>
+                  </div>
+
+                  <!-- Container for Process Tree Nodes -->
+                  <div id="process-nodes-container" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <!-- PID 1 -->
+                    <div data-pid="1" class="process-node-card p-3 rounded-xl border border-indigo-500/30 bg-slate-900 text-slate-200 font-mono text-xs cursor-pointer hover:border-indigo-500/60 transition-all">
+                      <div class="flex justify-between items-center font-bold">
+                        <span>systemd (init)</span>
+                        <span class="text-[10px] bg-slate-950 px-1 rounded text-cyan-400">PID: 1</span>
+                      </div>
+                      <div class="mt-2 text-[10px] text-slate-400 space-y-1">
+                        <div>PPID: 0</div>
+                        <div class="flex items-center gap-1.5 mt-1">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                          <span>State: Running</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- PID 200 -->
+                    <div data-pid="200" class="process-node-card p-3 rounded-xl border border-indigo-500 bg-indigo-500/10 text-slate-200 font-mono text-xs cursor-pointer hover:border-indigo-500 transition-all glow-indigo">
+                      <div class="flex justify-between items-center font-bold">
+                        <span>bash shell</span>
+                        <span class="text-[10px] bg-indigo-950 px-1 rounded text-cyan-400">PID: 200</span>
+                      </div>
+                      <div class="mt-2 text-[10px] text-slate-400 space-y-1">
+                        <div>PPID: 1</div>
+                        <div class="flex items-center gap-1.5 mt-1">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                          <span>State: Running</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Simulation Event Logs -->
+                <div class="mt-6">
+                  <h5 class="text-[10px] font-bold text-slate-500 font-mono uppercase border-t border-slate-900 pt-3 mb-2 flex items-center gap-1.5">
+                    <i data-lucide="list" class="w-3.5 h-3.5 text-slate-400"></i>
+                    Kernel Logs for Process Layer
+                  </h5>
+                  <div id="process-log-box" class="h-24 bg-slate-950 border border-slate-900 rounded-xl p-3 font-mono text-[10px] overflow-y-auto space-y-1.5 text-slate-400">
+                    <div><span class="text-slate-600">[info]</span> Init process started. PID: 1</div>
+                    <div><span class="text-slate-600">[info]</span> Bash shell loaded. PID: 200</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               SUB-TAB B: FILE DESCRIPTOR SIMULATOR
+               ========================================== -->
+          <div id="sim-panel-file" class="sim-panel space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              
+              <!-- Controls -->
+              <div class="lg:col-span-1 glass-card rounded-2xl border border-slate-800 p-5 space-y-4 flex flex-col justify-between">
+                <div class="space-y-4 font-mono text-xs">
+                  <div class="border-b border-slate-800 pb-2">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">File System Calls</h4>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Manipulate the File Descriptor Tables</p>
+                  </div>
+
+                  <!-- File name configuration -->
+                  <div class="space-y-1.5">
+                    <label class="text-[10px] uppercase text-slate-400 font-bold">File path to open</label>
+                    <input id="sim-file-path" type="text" value="logs/kernel_sys.log" class="w-full bg-slate-950 border border-slate-800 text-white px-3 py-2 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none" />
+                  </div>
+
+                  <!-- Mode Selection -->
+                  <div class="space-y-1.5">
+                    <label class="text-[10px] uppercase text-slate-400 font-bold">Access permissions flag</label>
+                    <select id="sim-file-flags" class="w-full bg-slate-950 border border-slate-800 text-white px-3 py-2 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                      <option value="O_RDONLY">O_RDONLY (Read-Only)</option>
+                      <option value="O_WRONLY | O_CREAT">O_WRONLY | O_CREAT (Write / Create)</option>
+                      <option value="O_RDWR">O_RDWR (Read & Write)</option>
+                    </select>
+                  </div>
+
+                  <!-- Actions -->
+                  <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                    <button id="file-btn-open" class="flex flex-col items-center justify-center p-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 transition-all">
+                      <i data-lucide="file-plus" class="w-5 h-5 mb-1 text-indigo-400"></i>
+                      <span class="font-bold">open()</span>
+                    </button>
+                    <button id="file-btn-read" class="flex flex-col items-center justify-center p-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 transition-all">
+                      <i data-lucide="book-open" class="w-5 h-5 mb-1 text-cyan-400"></i>
+                      <span class="font-bold">read()</span>
+                    </button>
+                    <button id="file-btn-write" class="flex flex-col items-center justify-center p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 transition-all">
+                      <i data-lucide="edit-3" class="w-5 h-5 mb-1 text-amber-400"></i>
+                      <span class="font-bold">write()</span>
+                    </button>
+                    <button id="file-btn-close" class="flex flex-col items-center justify-center p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition-all">
+                      <i data-lucide="lock" class="w-5 h-5 mb-1 text-rose-400"></i>
+                      <span class="font-bold">close()</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-3 bg-indigo-500/5 border border-indigo-500/10 rounded-xl leading-relaxed text-[10px] text-indigo-300 space-y-1">
+                  <div class="font-bold flex items-center gap-1">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    FD standard mapping
+                  </div>
+                  <p class="text-slate-400">File Descriptors **0, 1, and 2** are pre-allocated automatically for **stdin**, **stdout**, and **stderr**.</p>
+                </div>
+              </div>
+
+              <!-- Live File Table and Data Display -->
+              <div class="lg:col-span-2 flex flex-col justify-between p-5 bg-slate-950/60 border border-slate-800 rounded-2xl min-h-[360px] font-mono text-xs">
+                <div>
+                  <div class="flex justify-between items-center border-b border-slate-900 pb-2 mb-4">
+                    <h4 class="text-xs font-bold tracking-wider uppercase text-slate-400">Active File Descriptor Allocation Table</h4>
+                    <span class="text-[9px] uppercase px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">Active Task ID: Bash [200]</span>
+                  </div>
+
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[11px] space-y-2">
+                      <thead>
+                        <tr class="border-b border-slate-900 text-slate-500 uppercase tracking-wider">
+                          <th class="py-2">FD Pointer</th>
+                          <th class="py-2">Mapped Path / Resource</th>
+                          <th class="py-2">Permission Flags</th>
+                          <th class="py-2">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="fd-table-body" class="divide-y divide-slate-900">
+                        <tr>
+                          <td class="py-2 font-bold text-cyan-400">0</td>
+                          <td class="py-2 text-slate-300">/dev/stdin (Keyboard Console input)</td>
+                          <td class="py-2 text-slate-500">O_RDONLY</td>
+                          <td class="py-2 text-emerald-400">Open</td>
+                        </tr>
+                        <tr>
+                          <td class="py-2 font-bold text-cyan-400">1</td>
+                          <td class="py-2 text-slate-300">/dev/stdout (Display terminal)</td>
+                          <td class="py-2 text-slate-500">O_WRONLY</td>
+                          <td class="py-2 text-emerald-400">Open</td>
+                        </tr>
+                        <tr>
+                          <td class="py-2 font-bold text-cyan-400">2</td>
+                          <td class="py-2 text-slate-300">/dev/stderr (Display terminal error buffer)</td>
+                          <td class="py-2 text-slate-500">O_WRONLY</td>
+                          <td class="py-2 text-emerald-400">Open</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Simulation Event Logs -->
+                <div class="mt-6">
+                  <h5 class="text-[10px] font-bold text-slate-500 uppercase border-t border-slate-900 pt-3 mb-2 flex items-center gap-1.5">
+                    <i data-lucide="list" class="w-3.5 h-3.5 text-slate-400"></i>
+                    Kernel Logs for File System Layer
+                  </h5>
+                  <div id="file-log-box" class="h-24 bg-slate-950 border border-slate-900 rounded-xl p-3 font-mono text-[10px] overflow-y-auto space-y-1.5 text-slate-400">
+                    <div><span class="text-slate-600">[info]</span> Allocated descriptors 0, 1, 2 for bash session standard channels.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex justify-end">
+          <button id="sim-checkpoint-btn" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 text-xs font-mono font-bold rounded-xl flex items-center gap-2 transition-all shadow-md">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            Mark Simulation Complete
+          </button>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 4: LIVE TERMINAL
+           ========================================== -->
+      <section id="tab-content-terminal" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="terminal" class="text-indigo-400"></i>
+            Interactive Mock Terminal (Syscall Trigger Console)
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Interact with virtualized hardware devices, trigger memory forks, configure files, or invoke custom low level system interrupts.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Command reference sheet -->
+          <div id="cmd-cheat-sheet" class="lg:col-span-1 glass-card rounded-2xl border border-slate-800 p-5 space-y-4">
+            <h4 class="text-xs font-bold text-slate-300 tracking-wider font-mono uppercase border-b border-slate-800 pb-2">Console Commands Guide</h4>
+            
+            <div class="space-y-3 font-mono text-[11px] text-slate-400">
+              <div class="p-2 bg-slate-950 border border-slate-900 rounded-lg hover:border-slate-800 transition-all">
+                <div class="text-cyan-400 font-bold hover:underline cursor-pointer cmd-ref" data-cmd="fork">fork</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Clones the active shell thread and starts a child process.</div>
+              </div>
+              <div class="p-2 bg-slate-950 border border-slate-900 rounded-lg hover:border-slate-800 transition-all">
+                <div class="text-cyan-400 font-bold hover:underline cursor-pointer cmd-ref" data-cmd="exec">exec &lt;binary_name&gt;</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Loads and runs a compiled executable (e.g., `exec web_server`).</div>
+              </div>
+              <div class="p-2 bg-slate-950 border border-slate-900 rounded-lg hover:border-slate-800 transition-all">
+                <div class="text-cyan-400 font-bold hover:underline cursor-pointer cmd-ref" data-cmd="open">open &lt;path&gt;</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Allocates file descriptors to track files.</div>
+              </div>
+              <div class="p-2 bg-slate-950 border border-slate-900 rounded-lg hover:border-slate-800 transition-all">
+                <div class="text-cyan-400 font-bold hover:underline cursor-pointer cmd-ref" data-cmd="chmod">chmod &lt;octal&gt; &lt;path&gt;</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Invokes security locks (e.g. `chmod 755 config`).</div>
+              </div>
+              <div class="p-2 bg-slate-950 border border-slate-900 rounded-lg hover:border-slate-800 transition-all">
+                <div class="text-cyan-400 font-bold hover:underline cursor-pointer cmd-ref" data-cmd="ls">ls</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Lists active items and directory channels.</div>
+              </div>
+              <div class="p-2 bg-slate-950 border border-slate-900 rounded-lg hover:border-slate-800 transition-all">
+                <div class="text-cyan-400 font-bold hover:underline cursor-pointer cmd-ref" data-cmd="clear">clear</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Wipes the screen logs.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shell Terminal Display -->
+          <div class="lg:col-span-2 flex flex-col justify-between bg-slate-950 border border-slate-800 rounded-2xl min-h-[420px] font-mono text-xs overflow-hidden">
+            <!-- Terminal Header -->
+            <div class="bg-slate-900/60 border-b border-slate-800 px-4 py-2.5 flex justify-between items-center text-[10px]">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-slate-400 ml-2 font-bold uppercase tracking-wider">student@learnhub: ~</span>
+              </div>
+              <div class="text-slate-500">Buffer: 4096B</div>
+            </div>
+
+            <!-- Terminal scroll layer -->
+            <div id="terminal-scroll-area" class="flex-1 p-4 overflow-y-auto space-y-3 min-h-[300px]">
+              <div class="text-slate-500 leading-relaxed text-[11px]">
+                Welcome to OS LearnHub Sandbox Terminal.
+                Type <span class="text-indigo-400 font-bold">help</span> to check available operations, or click items on the cheat sheet.
+              </div>
+            </div>
+
+            <!-- Input bar -->
+            <div class="border-t border-slate-900 bg-slate-900/40 p-3 flex gap-2 items-center">
+              <span class="text-emerald-400 font-bold shrink-0">student@learnhub:~$</span>
+              <input id="terminal-text-input" type="text" class="flex-1 bg-transparent text-white focus:outline-none placeholder-slate-600 font-mono text-xs" placeholder="Type a command (e.g. 'help', 'ls', 'fork')" autofocus autocomplete="off" />
+              <button id="terminal-enter-btn" class="px-3 py-1 bg-indigo-500 hover:bg-indigo-600 text-white rounded text-[11px] font-bold font-mono transition-all">ENTER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="terminal-checkpoint-btn" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 text-xs font-mono font-bold rounded-xl flex items-center gap-2 transition-all shadow-md">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            Mark Terminal Completed
+          </button>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 5: SYSTEM CALL DIRECTORY
+           ========================================== -->
+      <section id="tab-content-directory" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="layers" class="text-cyan-400"></i>
+            Operating System System Calls Directory
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Explore real kernel triggers mapped to system priorities and trigger custom interrupts.</p>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="flex flex-col sm:flex-row gap-3 items-center justify-between font-mono text-xs">
+          <!-- Search input -->
+          <div class="relative w-full sm:max-w-md">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="directory-search" type="text" class="w-full bg-slate-900 border border-slate-800 pl-9 pr-3 py-2 rounded-xl text-white focus:ring-1 focus:ring-indigo-500 focus:outline-none" placeholder="Search system calls (e.g. fork, write)..." />
+          </div>
+
+          <!-- Category filter buttons -->
+          <div id="directory-filters" class="flex flex-wrap gap-1.5 justify-end">
+            <button data-cat="all" class="cat-filter-btn px-3 py-1.5 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg">All Types</button>
+            <button data-cat="process" class="cat-filter-btn px-3 py-1.5 bg-slate-900 border border-slate-800 text-slate-400 hover:text-white rounded-lg">Process</button>
+            <button data-cat="file" class="cat-filter-btn px-3 py-1.5 bg-slate-900 border border-slate-800 text-slate-400 hover:text-white rounded-lg">File System</button>
+            <button data-cat="security" class="cat-filter-btn px-3 py-1.5 bg-slate-900 border border-slate-800 text-slate-400 hover:text-white rounded-lg">Security</button>
+            <button data-cat="device" class="cat-filter-btn px-3 py-1.5 bg-slate-900 border border-slate-800 text-slate-400 hover:text-white rounded-lg">Device</button>
+          </div>
+        </div>
+
+        <!-- System Calls List -->
+        <div id="syscall-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Cards generated dynamically inside script.js -->
+        </div>
+
+        <div class="flex justify-end">
+          <button id="directory-checkpoint-btn" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 text-xs font-mono font-bold rounded-xl flex items-center gap-2 transition-all shadow-md">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            Mark Directory Reviewed
+          </button>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 6: PIPELINE BUILDER
+           ========================================== -->
+      <section id="tab-content-pipeline" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="git-commit" class="text-indigo-400"></i>
+            Workflow Pipeline Sequence Builder
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Reconstruct system call chains used in process lifecycles. Click steps to assemble a proper sequence and verify flow architecture.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Selection Steps Pool -->
+          <div class="lg:col-span-1 glass-card rounded-2xl border border-slate-800 p-5 space-y-4">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono border-b border-slate-800 pb-2">Pipeline Components</h4>
+            <p class="text-[10px] text-slate-400 leading-relaxed">Arrange these calls to execute a parent process spawning a child binary and awaiting its completion:</p>
+            
+            <div id="pipeline-pool-container" class="space-y-2 font-mono text-xs">
+              <div data-step="sys_fork" class="pool-step p-3 bg-slate-950 border border-slate-800 hover:border-indigo-500 rounded-xl cursor-pointer transition-all flex justify-between items-center">
+                <span>1. fork() System Call</span>
+                <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+              </div>
+              <div data-step="sys_execve" class="pool-step p-3 bg-slate-950 border border-slate-800 hover:border-indigo-500 rounded-xl cursor-pointer transition-all flex justify-between items-center">
+                <span>2. execve() Load Binary</span>
+                <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+              </div>
+              <div data-step="sys_wait" class="pool-step p-3 bg-slate-950 border border-slate-800 hover:border-indigo-500 rounded-xl cursor-pointer transition-all flex justify-between items-center">
+                <span>3. wait() Parent Halt</span>
+                <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+              </div>
+              <div data-step="sys_exit" class="pool-step p-3 bg-slate-950 border border-slate-800 hover:border-indigo-500 rounded-xl cursor-pointer transition-all flex justify-between items-center">
+                <span>4. exit() Child Terminate</span>
+                <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Active Pipeline -->
+          <div class="lg:col-span-2 flex flex-col justify-between p-5 bg-slate-950/60 border border-slate-800 rounded-2xl min-h-[350px]">
+            <div>
+              <div class="flex justify-between items-center border-b border-slate-900 pb-2 mb-4">
+                <h4 class="text-xs font-bold tracking-wider font-mono uppercase text-slate-400">Target Pipeline Execution Chain</h4>
+                <button id="pipeline-reset-btn" class="text-[9px] font-mono hover:text-rose-400 flex items-center gap-1 uppercase transition-all">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  Reset Pipeline Chain
+                </button>
+              </div>
+
+              <!-- Visual Flow Sequence Container -->
+              <div id="pipeline-active-chain" class="min-h-[160px] border border-dashed border-slate-800 rounded-2xl flex flex-wrap items-center justify-center gap-4 p-4 text-xs font-mono">
+                <!-- Staggered steps appear here -->
+                <div class="text-slate-500 text-center py-8">
+                  <i data-lucide="git-commit" class="w-10 h-10 mx-auto text-slate-700 animate-pulse mb-2"></i>
+                  <span>Click components on the left to start assembling the pipeline structure</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flow Verification Actions -->
+            <div class="mt-6 border-t border-slate-900 pt-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between font-mono">
+              <p class="text-[10px] text-slate-400 leading-relaxed max-w-md">
+                Standard Process Pipeline flow: Parent clones state (<span class="text-cyan-400">fork</span>), Parent holds for sync (<span class="text-amber-400">wait</span>) while Child swaps executable memory (<span class="text-indigo-400">execve</span>), Child releases control block (<span class="text-rose-400">exit</span>).
+              </p>
+              <button id="pipeline-verify-btn" class="px-5 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold font-mono rounded-xl flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                Verify Sequence Flow
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 7: QUIZ LAB
+           ========================================== -->
+      <section id="tab-content-quiz" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="help-circle" class="text-indigo-400"></i>
+            System Calls Evaluation Quiz
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Complete a 5-question multi-choice exam regarding CPU privilege modes, interrupts, system calls, and file pointers.</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto glass-card rounded-2xl border border-slate-800 overflow-hidden">
+          
+          <!-- Progress tracker -->
+          <div class="bg-slate-900/40 border-b border-slate-800 px-6 py-4 flex justify-between items-center text-xs font-mono">
+            <span class="text-slate-400">Progress Tracker</span>
+            <span id="quiz-question-index" class="text-indigo-400 font-bold">Question 1 of 5</span>
+          </div>
+
+          <!-- Active Question Box -->
+          <div id="quiz-workspace" class="p-6 space-y-6">
+            <h4 id="quiz-question-text" class="text-sm font-bold text-white leading-relaxed">
+              Which privilege layer matches typical desktop client applications (Ring 3 level isolation)?
+            </h4>
+
+            <!-- Options Stack -->
+            <div id="quiz-options-container" class="space-y-3 font-mono text-xs">
+              <button class="quiz-opt-btn w-full p-4 rounded-xl border border-slate-800 hover:border-indigo-500 bg-slate-950 text-left text-slate-300 hover:text-white transition-all flex justify-between items-center" data-idx="0">
+                <span>A. Ring 0 Kernel Mode</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-0 text-indigo-400 shrink-0"></i>
+              </button>
+              <button class="quiz-opt-btn w-full p-4 rounded-xl border border-slate-800 hover:border-indigo-500 bg-slate-950 text-left text-slate-300 hover:text-white transition-all flex justify-between items-center" data-idx="1">
+                <span>B. Ring 3 User Mode</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-0 text-indigo-400 shrink-0"></i>
+              </button>
+              <button class="quiz-opt-btn w-full p-4 rounded-xl border border-slate-800 hover:border-indigo-500 bg-slate-950 text-left text-slate-300 hover:text-white transition-all flex justify-between items-center" data-idx="2">
+                <span>C. System BIOS Flag Controller</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-0 text-indigo-400 shrink-0"></i>
+              </button>
+            </div>
+
+            <!-- Explanation Callout -->
+            <div id="quiz-feedback-box" class="hidden p-4 rounded-xl leading-relaxed text-xs space-y-1">
+              <div id="quiz-feedback-title" class="font-bold flex items-center gap-1.5 text-emerald-400">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                Correct Choice!
+              </div>
+              <p id="quiz-feedback-text" class="text-slate-400 pl-5.5">
+                Standard client programs run inside Ring 3 User Mode. To write files or perform hardware tasks, they must trigger an interrupt trap to gain Ring 0.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="bg-slate-900/40 border-t border-slate-800 px-6 py-4 flex justify-between items-center">
+            <span class="text-xs text-slate-500 font-mono">Scores persistent inside profile</span>
+            <button id="quiz-next-btn" class="px-5 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold font-mono rounded-xl transition-all disabled:opacity-50 disabled:pointer-events-none" disabled>
+              Next Question
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 8: RESOURCE HUB
+           ========================================== -->
+      <section id="tab-content-resources" class="tab-content space-y-8 hidden">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="book-marked" class="text-cyan-400"></i>
+            Operating Systems Reference Hub & Cheat Sheets
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Acquire reference tables, Unix header directories, and configuration setups for high performance application layers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Library Header Configuration -->
+          <div id="library-header-box" class="glass-card rounded-2xl border border-slate-800 p-6 space-y-4">
+            <h4 class="text-xs font-bold text-slate-300 font-mono uppercase tracking-wider border-b border-slate-800 pb-2">Unix Header Reference</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              C applications import standard POSIX wrappers using distinct file headings to map low-level registers automatically:
+            </p>
+
+            <div class="bg-slate-950 p-4 border border-slate-900 rounded-xl font-mono text-[11px] text-slate-400 leading-relaxed">
+              <div class="text-indigo-400 font-bold">#include &lt;unistd.h&gt;</div>
+              <div class="text-slate-500 mt-0.5">// Core wrappers: fork(), execve(), pipe(), read(), write(), close()</div>
+
+              <div class="text-indigo-400 font-bold mt-3">#include &lt;sys/types.h&gt;</div>
+              <div class="text-slate-500 mt-0.5">// Declares process identifiers such as pid_t, uid_t</div>
+
+              <div class="text-indigo-400 font-bold mt-3">#include &lt;sys/wait.h&gt;</div>
+              <div class="text-slate-500 mt-0.5">// Contains sync wrappers such as wait(), waitpid()</div>
+
+              <div class="text-indigo-400 font-bold mt-3">#include &lt;fcntl.h&gt;</div>
+              <div class="text-slate-500 mt-0.5">// Contains file flag masks such as O_CREAT, O_RDONLY, O_WRONLY</div>
+            </div>
+          </div>
+
+          <!-- Cheat Sheet Summary -->
+          <div id="quick-cheatsheet-box" class="glass-card rounded-2xl border border-slate-800 p-6 space-y-4">
+            <h4 class="text-xs font-bold text-slate-300 font-mono uppercase tracking-wider border-b border-slate-800 pb-2">Standard Unix FD Allocation Index</h4>
+            
+            <div class="overflow-x-auto text-[11px] font-mono leading-relaxed">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="border-b border-slate-900 text-slate-500 uppercase">
+                    <th class="py-2">Pointer</th>
+                    <th class="py-2">Header Constant</th>
+                    <th class="py-2">Stream / Mapping</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-900 text-slate-400">
+                  <tr>
+                    <td class="py-2 text-cyan-400 font-bold">0</td>
+                    <td class="py-2">STDIN_FILENO</td>
+                    <td class="py-2">Input keyboard console buffer</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 text-cyan-400 font-bold">1</td>
+                    <td class="py-2">STDOUT_FILENO</td>
+                    <td class="py-2">Standard character console displays</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 text-cyan-400 font-bold">2</td>
+                    <td class="py-2">STDERR_FILENO</td>
+                    <td class="py-2">Error message console display arrays</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 bg-cyan-500/5 border border-cyan-500/10 rounded-xl text-[10px] text-cyan-300 leading-relaxed flex items-start gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <span>All user file descriptors starting at 3 are assigned sequentially on successful calls to the sys_open gate.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="resources-checkpoint-btn" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 text-xs font-mono font-bold rounded-xl flex items-center gap-2 transition-all shadow-md">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            Mark Resources Completed
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer id="app-footer" class="border-t border-slate-900 bg-slate-950 py-12 text-xs text-slate-500 font-mono">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- Column 1 -->
+        <div id="footer-branding-col" class="space-y-3">
+          <h5 class="text-xs font-bold text-white uppercase tracking-wider font-sans">OS LearnHub LABS</h5>
+          <p class="text-slate-500 leading-relaxed">
+            Gamified learning suite built with vanilla standards. Designed to clarify operating system structures, kernel processes, and CPU privilege mode vectors.
+          </p>
+        </div>
+
+        <!-- Column 2 -->
+        <div id="footer-learning-col" class="space-y-2">
+          <h5 class="text-xs font-bold text-white uppercase tracking-wider font-sans">Interactive Modules</h5>
+          <ul class="space-y-1.5">
+            <li><a href="#" class="hover:text-slate-300 tracking-tight cursor-pointer footer-mod-link" data-tab="concepts">1. Architecture Lab</a></li>
+            <li><a href="#" class="hover:text-slate-300 tracking-tight cursor-pointer footer-mod-link" data-tab="simulators">2. SimLab Sandbox</a></li>
+            <li><a href="#" class="hover:text-slate-300 tracking-tight cursor-pointer footer-mod-link" data-tab="terminal">3. Mock Terminal</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div id="footer-system-col" class="space-y-2">
+          <h5 class="text-xs font-bold text-white uppercase tracking-wider font-sans">Documentation Links</h5>
+          <ul class="space-y-1.5">
+            <li><a href="#" class="hover:text-slate-300 tracking-tight cursor-pointer footer-mod-link" data-tab="directory">1. System Call Dictionary</a></li>
+            <li><a href="#" class="hover:text-slate-300 tracking-tight cursor-pointer footer-mod-link" data-tab="pipeline">2. Sequence flow builder</a></li>
+            <li><a href="#" class="hover:text-slate-300 tracking-tight cursor-pointer footer-mod-link" data-tab="resources">3. Unix references</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4 -->
+        <div id="footer-legal-col" class="space-y-2">
+          <h5 class="text-xs font-bold text-white uppercase tracking-wider font-sans">License & Code</h5>
+          <p class="text-[11px] leading-relaxed">
+            Released under the standard <span class="text-slate-400 font-bold">MIT License</span>. Safe for local offline sandboxing.
+          </p>
+          <div class="pt-1.5">
+            <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-indigo-400 text-[10px] font-bold">LICENSE: MIT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-slate-900 text-center text-[10px] text-slate-600">
+        &copy; 2026 OS LearnHub Labs. All rights reserved. Designed for system-level learning pipelines.
+      </div>
+    </footer>
+
+    <!-- Core Interactive Application Script -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

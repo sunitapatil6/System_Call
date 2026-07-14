@@ -1,0 +1,6 @@
+{
+  "name": "OS LearnHub",
+  "description": "An interactive, gamified learning portal for Operating System System Calls with live animations, process/file simulators, interactive terminal, quiz, and achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
